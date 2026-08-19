@@ -1,5 +1,17 @@
-public class Libro extends material {
+public class Libro extends Material {
 
+    private String autor;
 
+    public Libro(String codigo, String titulo, int cantidad, boolean disponible,
+                 String autor ) {
+
+        super(codigo, titulo, cantidad, disponible);
+
+        this.autor = autor;
+    }
+
+    @Override
+    public String getTipo() {
+        return "Libro";
+    }
 }
-

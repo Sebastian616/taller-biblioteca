@@ -1,14 +1,25 @@
-public class Material {
+public abstract class Material implements Catalogable {
+
     private String codigo;
     private String titulo;
-    private int anio;
+    private int cantidad;
     private boolean disponible;
 
-    public Material(String codigo, boolean disponible, String titulo, int anio) {
+    public Material(String codigo, String titulo, int cantidad, boolean disponible) {
         this.codigo = codigo;
-        this.disponible = disponible;
         this.titulo = titulo;
-        this.anio = anio;
+        this.cantidad = cantidad;
+        this.disponible = disponible;
+    }
+
+    @Override
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public abstract String getTipo();
+
+    public void mostrarInfo() {
+        System.out.println("[" + getTipo() + "] " + titulo);
     }
 }
-
