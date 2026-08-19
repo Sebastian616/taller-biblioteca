@@ -3,7 +3,7 @@ public class Main {
     public static void main(String[] args) {
 
         Libro libro = new Libro(
-                "L001",
+                "L1",
                 "El Principito",
                 1943,
                 true,
@@ -11,7 +11,7 @@ public class Main {
         );
 
         Revista revista = new Revista(
-                "R001",
+                "R1",
                 "National Geographic",
                 2026,
                 true,
@@ -19,7 +19,11 @@ public class Main {
                 "Ciencias"
         );
 
-        libro.mostrarInfo();
-        revista.mostrarInfo();
+        SistemaBiblioteca biblioteca = new SistemaBiblioteca();
+
+        biblioteca.registrarMaterial(libro);
+        biblioteca.registrarMaterial(revista);
+
+        biblioteca.mostrarCatalogo();
     }
 }
